@@ -1,5 +1,5 @@
 import { FALLBACK_LAUNCHER_ID, LAUNCHER_ICON_DATA_URL } from '../config/app.ts'
-import { createPanel, ensurePanelCss, openPanelModal, UI_STATE_EVENT, type PanelHandle } from './panel-view.ts'
+import { ensureGuardStyle, mountGuardPage, openGuardModal, UI_STATE_EVENT } from './guard-page.tsx'
 
 const FAB_POS_KEY = 'gemini-guard:fab-pos:v1'
 const FAB_SIZE = 48
@@ -37,7 +37,7 @@ function saveFabPos(x: number, y: number) {
 }
 
 export function mountExtension(root: HTMLElement, extension: any, api: any): () => void {
-  ensurePanelCss()
+  ensureGuardStyle()
   const listeners: Array<() => void> = []
   const cleanups: Array<() => void> = []
   const addWinListener = (name: string, fn: () => void) => {
@@ -57,43 +57,42 @@ export function mountExtension(root: HTMLElement, extension: any, api: any): () 
   }
 
   if (extension.id === 'panel') {
-    let panel: PanelHandle | null = null
     let destroyed = false
+    let unmountReact: (() => void) | null = null
     const boot = async () => {
       try {
         const status = await api.call('get-status')
         if (destroyed) return
         if (status?.entries?.menu === false) {
           const wrap = document.createElement('div')
-          wrap.style.cssText = 'padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;'
+          wrap.className = 'gg-root'
+          wrap.style.cssText = 'padding:18px 0;display:flex;flex-direction:column;gap:10px;align-items:flex-start;'
           const msg = document.createElement('p')
           msg.textContent = '扩展页面入口已在悬浮窗设置中关闭。'
-          msg.style.cssText = 'margin:0;color:#cbd5e1;font-size:13px;'
+          msg.style.cssText = 'margin:0;color:var(--muted);font-size:13px;'
           const btn = document.createElement('button')
           btn.type = 'button'
-          btn.className = 'primary ufi-btn'
+          btn.className = 'gg-btn primary'
           btn.textContent = '仍要打开控制台'
-          btn.onclick = () => openPanelModal(api)
+          btn.onclick = () => openGuardModal(api)
           wrap.append(msg, btn)
           root.append(wrap)
           cleanups.push(() => wrap.remove())
         } else {
-          panel = createPanel(api, { modal: false, root })
+          unmountReact = mountGuardPage(root, api)
         }
       } catch (error: any) {
         const p = document.createElement('p')
+        p.className = 'gg-empty'
         p.textContent = '双马尾插件正在加载：' + (error?.message || String(error))
         root.append(p)
         cleanups.push(() => p.remove())
       }
     }
     void boot()
-    const onState = () => { void (panel ? panel.refresh() : boot()) }
-    addWinListener(UI_STATE_EVENT, onState)
     return () => {
       destroyed = true
-      panel?.destroy()
-      panel?.element.remove()
+      unmountReact?.()
       for (const fn of listeners) fn()
       for (const fn of cleanups) fn()
     }
@@ -105,7 +104,6 @@ export function mountExtension(root: HTMLElement, extension: any, api: any): () 
     button.className = 'ufi-composer-btn'
     button.title = '双马尾插件：左键打开控制台 / 右键切换省流直连'
     button.textContent = '🛡 双马尾'
-    let currentEnabled = true
     const render = async () => {
       try {
         const status = await api.call('get-status')
@@ -113,18 +111,15 @@ export function mountExtension(root: HTMLElement, extension: any, api: any): () 
         button.style.display = show ? 'inline-flex' : 'none'
         const active = status?.settings?.pluginEnabled !== false
         const pluginOnly = active && status?.settings?.externalPluginEnabled !== false && status?.settings?.externalPluginOnly === true
-        currentEnabled = active
         button.dataset.state = active ? 'on' : 'off'
         button.textContent = !active ? '💰 省流' : (pluginOnly ? '🧩 双马尾' : '🛡 双马尾')
-        button.style.borderColor = active ? 'rgba(52,211,153,.55)' : 'rgba(251,191,36,.65)'
-        button.style.color = active ? '#6ee7b7' : '#fcd34d'
       } catch {
         button.style.display = 'inline-flex'
       }
     }
     const onClick = (ev: Event) => {
       ev.preventDefault()
-      openPanelModal(api)
+      openGuardModal(api)
     }
     const onContext = (ev: Event) => {
       ev.preventDefault()
@@ -209,7 +204,7 @@ export function mountExtension(root: HTMLElement, extension: any, api: any): () 
         const now = Date.now()
         if (now - lastTapAt < 350) return
         lastTapAt = now
-        openPanelModal(api)
+        openGuardModal(api)
       }
       const onContext = (ev: Event) => {
         ev.preventDefault()
@@ -248,8 +243,6 @@ export function mountExtension(root: HTMLElement, extension: any, api: any): () 
           button.title = active
             ? '双马尾插件：已开启（点一下打开控制台 / 拖动可移动 / 右键切换省流模式）'
             : '双马尾插件：省流直连中（点一下打开控制台 / 拖动可移动 / 右键一键开启）'
-          button.style.borderColor = active ? 'rgba(52,211,153,.85)' : 'rgba(251,191,36,.9)'
-          button.style.background = active ? 'linear-gradient(160deg,#0f2922,#141b27)' : 'linear-gradient(160deg,#33240d,#141b27)'
         }
       } catch {
         /* ignore */

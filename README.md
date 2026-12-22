@@ -6,7 +6,7 @@
 
 | 原插件功能 | Pi Bot 实现 |
 | --- | --- |
-| 双马尾控制台面板 | 侧栏独立页面 `双马尾插件` + 输入框快捷按钮 + 可拖动悬浮球，三者均可由「悬浮窗设置」单独开关；完整复刻正文 / 插件 / 日志 / 悬浮窗设置 / 自动更新标签页，并新增「文本库」编辑页 |
+| 双马尾控制台面板 | React + Pi Bot 主题变量实现的侧栏独立页面（与内置 bot-inbox 同款视觉/交互风格）+ 输入框快捷按钮 + 可拖动悬浮球，三者均可由「悬浮窗设置」单独开关；完整复刻正文 / 插件 / 日志 / 悬浮窗设置 / 自动更新标签页，并新增「文本库」编辑页 |
 | 模型识别（Gemini 4A/4H/4C/4N/3.8F） | 通过 `model-service` 的提供方配置与模型名识别，状态卡显示当前架构 |
 | 思考等级 / 原生思考兼容 / Session-ID | 写入 `options.reasoning`、内置算力头 `EFFORT LEVEL`、`[Session-ID: SID_xxx]`，并清理冲突采样参数与强制输出上限 |
 | 防路由（关 / 1 档 clean / 2 档 demote） | `model.generate` 中间件在发送前清洗路由特征词；2 档会把全部 system 消息降权并入 user，再在顶部重建单条 system 隔离头 |
@@ -33,7 +33,7 @@ manifest.json          Pi Bot 插件清单（含全部设置定义）
 scripts/build.ts       Bun 打包脚本：生成 dist/plugin.js 与 dist/manifest.json
 src/index.ts           插件入口：setup(ctx) / mount(root, ext, api)
 src/integration/       Pi Bot 集成层：请求改写、流式中间件、fetch 钩子、状态与操作
-src/ui/                面板与悬浮球 / 快捷按钮浏览器端代码
+src/ui/                React 面板（guard-page.tsx）、Pi Bot 风格样式与悬浮球 / 快捷按钮
 src/sanitize/          指令脱敏（classifiers、注音还原）
 src/mask/              微断词词表、网关红线、自适应拆词
 src/unmask/            逆向还原与流式还原器
