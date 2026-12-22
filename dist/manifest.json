@@ -1,0 +1,225 @@
+{
+  "api": 1,
+  "id": "gemini-guard",
+  "name": "双马尾插件",
+  "version": "4.5.0",
+  "description": "st-4a-guard 的 Pi Bot 移植版：流式微断词还原、指令文本脱敏、防路由、破甲、System 降权隔离、双重稀释文本库、输入转义与合成工具抗截断。",
+  "settings": {
+    "pluginEnabled": {
+      "type": "boolean",
+      "label": "插件总开关",
+      "default": true
+    },
+    "extraInjectionEnabled": {
+      "type": "boolean",
+      "label": "塞垃圾（双重稀释文本库）",
+      "default": true
+    },
+    "autoBypassVertex": {
+      "type": "boolean",
+      "label": "自动省钱（VERTEX 不处理）",
+      "default": true
+    },
+    "hydrogenThinkingLevel": {
+      "type": "select",
+      "label": "已知 Gemini 思考等级",
+      "default": "low",
+      "options": [
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    "otherThinkingLevel": {
+      "type": "select",
+      "label": "通用模型思考等级",
+      "default": "low",
+      "options": [
+        "auto",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "sessionSaltEnabled": {
+      "type": "boolean",
+      "label": "随机 Session-ID 会话盐（常驻锁定）",
+      "default": true
+    },
+    "sanitizeThinkingConflict": {
+      "type": "boolean",
+      "label": "允许原生思考（清理禁思考冲突）",
+      "default": false
+    },
+    "routingLevel": {
+      "type": "select",
+      "label": "防路由级别",
+      "default": "demote",
+      "options": [
+        "off",
+        "clean",
+        "demote"
+      ]
+    },
+    "jailbreakEnabled": {
+      "type": "boolean",
+      "label": "破甲",
+      "default": true
+    },
+    "toolTransport": {
+      "type": "boolean",
+      "label": "工具调用抗截断",
+      "default": false
+    },
+    "inputEscapeEnabled": {
+      "type": "boolean",
+      "label": "输入转义",
+      "default": false
+    },
+    "inputMode": {
+      "type": "select",
+      "label": "输入转义模式",
+      "default": "json_escape",
+      "options": [
+        "json_escape",
+        "compact",
+        "hybrid_image",
+        "full_armor"
+      ]
+    },
+    "preserveTrailingPrefill": {
+      "type": "boolean",
+      "label": "尾部预填充",
+      "default": true
+    },
+    "externalPluginEnabled": {
+      "type": "boolean",
+      "label": "对正文外插件生效",
+      "default": true
+    },
+    "externalPluginOnly": {
+      "type": "boolean",
+      "label": "只处理插件不处理正文",
+      "default": false
+    },
+    "externalPluginPolicyMode": {
+      "type": "select",
+      "label": "插件规则模式",
+      "default": "follow",
+      "options": [
+        "follow",
+        "custom"
+      ]
+    },
+    "pluginThinkingLevel": {
+      "type": "select",
+      "label": "插件思考等级",
+      "default": "low",
+      "options": [
+        "follow",
+        "auto",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    "pluginSessionSalt": {
+      "type": "select",
+      "label": "插件 Session-ID 会话盐",
+      "default": "follow",
+      "options": [
+        "follow",
+        "on",
+        "off"
+      ]
+    },
+    "pluginSanitizeThinkingConflict": {
+      "type": "select",
+      "label": "插件允许原生思考",
+      "default": "off",
+      "options": [
+        "follow",
+        "on",
+        "off"
+      ]
+    },
+    "pluginExtraInjection": {
+      "type": "select",
+      "label": "插件塞垃圾",
+      "default": "off",
+      "options": [
+        "follow",
+        "on",
+        "off"
+      ]
+    },
+    "externalPluginRoutingLevel": {
+      "type": "select",
+      "label": "插件防路由",
+      "default": "clean",
+      "options": [
+        "follow",
+        "off",
+        "clean",
+        "demote"
+      ]
+    },
+    "externalPluginJailbreak": {
+      "type": "select",
+      "label": "插件破甲",
+      "default": "on",
+      "options": [
+        "follow",
+        "on",
+        "off"
+      ]
+    },
+    "pluginInputMode": {
+      "type": "select",
+      "label": "插件输入转义",
+      "default": "off",
+      "options": [
+        "follow",
+        "off",
+        "json_escape",
+        "compact",
+        "hybrid_image",
+        "full_armor"
+      ]
+    },
+    "settingsVersion": {
+      "type": "number",
+      "label": "设置版本",
+      "default": 451,
+      "min": 1,
+      "max": 999999
+    },
+    "autoUpdateEnabled": {
+      "type": "boolean",
+      "label": "自动检查更新",
+      "default": false
+    },
+    "entryFloatingEnabled": {
+      "type": "boolean",
+      "label": "悬浮窗按钮",
+      "default": true
+    },
+    "entryQrEnabled": {
+      "type": "boolean",
+      "label": "快捷栏按钮",
+      "default": true
+    },
+    "entryMenuEnabled": {
+      "type": "boolean",
+      "label": "扩展页面入口",
+      "default": true
+    }
+  },
+  "files": {
+    "plugin.js": "8bf2fc05892bb9405293c0f4b297a404cf76eb35dcda58257c3b2ac5cf571aea",
+    "assets/fonts/NotoSansSC-Regular.otf": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9"
+  }
+}

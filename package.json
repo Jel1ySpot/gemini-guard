@@ -1,0 +1,21 @@
+{
+  "name": "gemini-guard",
+  "version": "4.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Pi Bot plugin port of st-4a-guard (双马尾插件).",
+  "scripts": {
+    "dev": "bun run scripts/dev.ts",
+    "build": "bun run scripts/build.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "manifest": "bun run scripts/generate-manifest.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "~7.1.2"
+  },
+  "dependencies": {
+    "opentype.js": "1.3.4"
+  }
+}
