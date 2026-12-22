@@ -14737,7 +14737,7 @@ var cachedFont = null;
 var fontLoading = null;
 var fontLoadTried = false;
 var FONT_CANDIDATES = [
-  process.env.GEMINI_GUARD_FONT || "",
+  typeof process !== "undefined" && process.env && process.env.GEMINI_GUARD_FONT || "",
   "/mnt/c/Windows/Fonts/simhei.ttf",
   "/mnt/c/Windows/Fonts/msyh.ttf",
   "/mnt/c/Windows/Fonts/msyhbd.ttf",
@@ -15154,7 +15154,13 @@ function encodePng(bitmap) {
   return png;
 }
 function bytesToBase64(bytes) {
-  return Buffer.from(bytes).toString("base64");
+  if (typeof Buffer !== "undefined" && typeof Buffer.from === "function") {
+    return Buffer.from(bytes).toString("base64");
+  }
+  let binary = "";
+  for (let i = 0;i < bytes.length; i++)
+    binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
 }
 async function renderPage(role, lines, pageIndex, total) {
   const font = await ensureFont();

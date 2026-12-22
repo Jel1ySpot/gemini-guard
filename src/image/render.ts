@@ -15,7 +15,7 @@ let fontLoading: Promise<Font | null> | null = null
 let fontLoadTried = false
 
 const FONT_CANDIDATES = [
-  process.env.GEMINI_GUARD_FONT || '',
+  (typeof process !== 'undefined' && process.env && process.env.GEMINI_GUARD_FONT) || '',
   '/mnt/c/Windows/Fonts/simhei.ttf',
   '/mnt/c/Windows/Fonts/msyh.ttf',
   '/mnt/c/Windows/Fonts/msyhbd.ttf',
@@ -437,7 +437,12 @@ function encodePng(bitmap: Bitmap): Uint8Array {
 }
 
 function bytesToBase64(bytes: Uint8Array): string {
-  return Buffer.from(bytes).toString('base64')
+  if (typeof Buffer !== 'undefined' && typeof Buffer.from === 'function') {
+    return Buffer.from(bytes).toString('base64')
+  }
+  let binary = ''
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!)
+  return btoa(binary)
 }
 
 export async function renderPage(role: string, lines: string[], pageIndex: number, total: number): Promise<RenderedPage> {
